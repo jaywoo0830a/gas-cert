@@ -19,7 +19,7 @@ export default function composition() {
   return kit
     .plot2d([-0.22, 1.08], [0, 10], diagram)
     .add(
-      ...heading(-0.17, 1.03, "05　액체와 평형 증기의 조성 비교", "예제 03  /  20 °C"),
+      ...heading(-0.17, 1.03, "1.5　액체와 평형 증기의 조성 비교", "예제 1.3  /  20 °C"),
       ...phase("액체", 6.05, x),
       ...phase("평형 증기", 3.5, y),
       label(0.2, 1, "프로판", blue),

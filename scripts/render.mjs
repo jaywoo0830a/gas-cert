@@ -1,3 +1,4 @@
+import { posix } from "node:path";
 import { kit } from "@jaywoo0830a/logos";
 import { fileURLToPath } from "node:url";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
@@ -6,8 +7,15 @@ const root = new URL("../", import.meta.url);
 const chapters = new URL("chapters/", root);
 const out = new URL("dist/", root);
 const inlineDir = new URL("inline/", out);
-const files = (await readdir(chapters)).filter((name) => /^(?:\d{2}|review\d+)\.md$/.test(name)).sort();
-if (!files.length) throw Error("chapters/에 원고가 없습니다.");
+const main = (await readdir(chapters)).filter((name) => /^(?:\d{2}|review\d+)\.md$/.test(name)).sort();
+const solutions = (await readdir(new URL("solutions/", chapters)))
+  .filter((name) => /^\d{2}\.md$/.test(name))
+  .sort();
+const files = [...main, ...solutions.map((name) => "solutions/" + name)];
+for (const name of main.filter((name) => /^\d{2}\.md$/.test(name) && name !== "00.md")) {
+  if (!solutions.includes(name)) throw Error("해답 누락: " + name);
+}
+if (!main.length) throw Error("chapters/에 원고가 없습니다.");
 const inlineOnly = process.argv.includes("--inline");
 const embed = inlineOnly || process.argv.includes("--all");
 const cache = new Map();
@@ -31,11 +39,13 @@ async function figure(id) {
   return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
 }
 
-await mkdir(embed ? inlineDir : out, { recursive: true });
+if (!inlineOnly) await mkdir(new URL("solutions/", out), { recursive: true });
+if (embed) await mkdir(new URL("solutions/", inlineDir), { recursive: true });
 for (const file of files) {
   const source = await readFile(new URL(file, chapters), "utf8");
-  for (const [, target] of source.matchAll(/\]\(\.\/([\w-]+\.md)\)/g)) {
-    if (!files.includes(target)) throw Error(file + "에서 연결할 수 없는 원고: " + target);
+  for (const [, target] of source.matchAll(/\]\((\.[\w./-]+\.md)\)/g)) {
+    if (!files.includes(posix.join(posix.dirname(file), target)))
+      throw Error(file + "에서 연결할 수 없는 원고: " + target);
   }
   for (const [, , id] of source.matchAll(ref)) {
     if (!cache.has(id)) cache.set(id, await figure(id));
@@ -43,7 +53,9 @@ for (const file of files) {
   const render = async (inline) => {
     const result = source.replace(
       ref,
-      (_, prefix, id) => prefix + (inline ? cache.get(id) : "./figures/" + id + ".svg"),
+      (_, prefix, id) =>
+        prefix +
+        (inline ? cache.get(id) : posix.relative(posix.dirname(file), "figures/" + id + ".svg")),
     );
     if (result.includes("logos:")) throw Error(file + "의 그림 참조를 확인하세요.");
     await writeFile(new URL(file, inline ? inlineDir : out), result);

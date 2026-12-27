@@ -12,7 +12,7 @@ export default function heatShare() {
   return kit
     .plot2d([-90, total + 90], [0, 10], diagram)
     .add(
-      ...heading(0, total, "04　총열량에서 잠열이 차지하는 비중", "예제 02  /  4 kg"),
+      ...heading(0, total, "1.4　총열량에서 잠열이 차지하는 비중", "예제 1.2  /  4 kg"),
       label(0, 6.65, `현열  ${sensible} kJ`, blue, 17, "start"),
       label(middle, 6.65, `기화 잠열  ${latent} kJ`, red),
       band(0, sensible, 3.75, 5.9, blue),

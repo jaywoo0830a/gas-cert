@@ -16,7 +16,7 @@ export default function capacity() {
   return kit
     .plot2d([-32, 130], [0, 10], diagram)
     .add(
-      ...heading(-26, 124, "07　공급량을 결정하는 두 가지 한계", "예제 05  /  kg/h"),
+      ...heading(-26, 124, "1.7　공급량을 결정하는 두 가지 한계", "예제 1.5  /  kg/h"),
       ...bar(6.35, "열량 기준", thermal, blue),
       ...bar(4.4, "기기 정격", rated, teal),
       ...bar(2.45, "요구량", demand, red),

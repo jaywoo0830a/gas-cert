@@ -31,7 +31,7 @@ export default function energyFlow() {
   return kit
     .plot2d([0, 10], [0, 10], diagram)
     .add(
-      ...heading(0.4, 9.6, "06　열원에서 LPG로 전달되는 에너지", "예제 04  /  효율 80%"),
+      ...heading(0.4, 9.6, "1.6　열원에서 LPG로 전달되는 에너지", "예제 1.4  /  효율 80%"),
       band(0.55, 3, 2.7, 2.7 + thickness(input), blue),
       stream(2.7 + thickness(loss), thickness(useful), 0.46, teal),
       stream(2.7, thickness(loss), -1.46, red),
