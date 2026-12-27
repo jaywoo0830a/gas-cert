@@ -1,0 +1,14 @@
+{
+  "name": "gas-cert",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@jaywoo0830a/logos": "https://codeload.github.com/jaywoo0830a/logos/tar.gz/616104e0b7490954b01c5d080c42e9e760ca9a18"
+  }
+}
