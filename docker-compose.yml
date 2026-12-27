@@ -4,7 +4,6 @@ services:
     user: "${RENDER_UID:-1000}:${RENDER_GID:-1000}"
     network_mode: none
     volumes:
-      - ./LPG.md:/book/LPG.md:ro
       - ./chapters:/book/chapters:ro
       - ./figures:/book/figures:ro
       - ./scripts:/book/scripts:ro

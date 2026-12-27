@@ -1,47 +1,61 @@
-import { workbook } from "./book.mjs";
 import { kit } from "@jaywoo0830a/logos";
 import { fileURLToPath } from "node:url";
-import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+
 const root = new URL("../", import.meta.url);
-const modes = process.argv.includes("--all") ? [false, true] : [process.argv.includes("--inline")];
-const lpg = await readFile(new URL("LPG.md", root), "utf8");
-const books = new Map([
-  ["LPG", lpg],
-  ["Gas-2days", await workbook(lpg)],
-]);
+const chapters = new URL("chapters/", root);
 const out = new URL("dist/", root);
-const directory = fileURLToPath(new URL("figures/", out));
-const figures = new Map();
+const inlineDir = new URL("inline/", out);
+const files = (await readdir(chapters)).filter((name) => /^(?:\d{2}|review\d+)\.md$/.test(name)).sort();
+if (!files.length) throw Error("chapters/에 원고가 없습니다.");
+const inlineOnly = process.argv.includes("--inline");
+const embed = inlineOnly || process.argv.includes("--all");
+const cache = new Map();
 const ref = /^(\[[^\]\n]+\]:[ \t]*)logos:([a-z0-9-]+)[ \t]*$/gm;
-for (const [name, source] of books) {
-  for (const [, , id] of source.matchAll(ref)) {
-    if (figures.has(id)) continue;
-    const { default: draw } = await import(new URL("figures/" + id + ".mjs", root));
-    const scene = await draw();
-    const ir = scene.compile();
-    let svg;
-    if (modes.includes(false)) {
-      const saved = await kit.saveFigure(ir, { dir: directory, name: id, png: false, log: false });
-      svg = await readFile(saved.svg, "utf8");
-    } else {
-      svg = ir.toSVG();
-    }
-    if (ir.cullReport.length) throw Error(id + " 장면 밖의 도형: " + ir.cullReport.join(", "));
-    figures.set(id, svg);
+
+async function figure(id) {
+  const { default: draw } = await import(new URL("figures/" + id + ".mjs", root));
+  const ir = (await draw()).compile();
+  let svg;
+  if (inlineOnly) svg = ir.toSVG();
+  else {
+    const saved = await kit.saveFigure(ir, {
+      dir: fileURLToPath(new URL("figures/", out)),
+      name: id,
+      png: false,
+      log: false,
+    });
+    svg = await readFile(saved.svg, "utf8");
   }
-  for (const inline of modes) {
+  if (ir.cullReport.length) throw Error(id + " 장면 밖의 도형: " + ir.cullReport.join(", "));
+  return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
+}
+
+await mkdir(embed ? inlineDir : out, { recursive: true });
+for (const file of files) {
+  const source = await readFile(new URL(file, chapters), "utf8");
+  for (const [, target] of source.matchAll(/\]\(\.\/([\w-]+\.md)\)/g)) {
+    if (!files.includes(target)) throw Error(file + "에서 연결할 수 없는 원고: " + target);
+  }
+  for (const [, , id] of source.matchAll(ref)) {
+    if (!cache.has(id)) cache.set(id, await figure(id));
+  }
+  const render = async (inline) => {
     const result = source.replace(
       ref,
-      (_, prefix, id) =>
-        prefix +
-        (inline
-          ? "data:image/svg+xml;base64," + Buffer.from(figures.get(id)).toString("base64")
-          : "./figures/" + id + ".svg"),
+      (_, prefix, id) => prefix + (inline ? cache.get(id) : "./figures/" + id + ".svg"),
     );
-    if (!figures.size || result.includes("logos:")) throw Error("원고의 logos: 참조를 확인하세요.");
-    await mkdir(out, { recursive: true });
-    const file = name + (inline ? ".inline.md" : ".md");
-    await writeFile(new URL(file, out), result);
-    console.log("dist/" + file + " · 그림 " + figures.size + "개");
-  }
+    if (result.includes("logos:")) throw Error(file + "의 그림 참조를 확인하세요.");
+    await writeFile(new URL(file, inline ? inlineDir : out), result);
+  };
+  if (!inlineOnly) await render(false);
+  if (embed) await render(true);
 }
+// 이번 실행에서 만든 교재 파일만 내보낸다. 이전 실행의 산출물은 포함하지 않는다.
+if (!inlineOnly) {
+  const paths = [...files, ...Array.from(cache.keys(), (id) => "figures/" + id + ".svg")];
+  await writeFile(new URL(".zip-files", out), paths.join("\n") + "\n");
+}
+console.log(
+  `원고 ${files.length}개 · 그림 ${cache.size}개 · ${inlineOnly ? "dist/inline/" : embed ? "dist/ 및 dist/inline/" : "dist/"}`,
+);
