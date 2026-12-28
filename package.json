@@ -9,6 +9,7 @@
     "render": "node scripts/render.mjs"
   },
   "dependencies": {
-    "@jaywoo0830a/logos": "https://codeload.github.com/jaywoo0830a/logos/tar.gz/616104e0b7490954b01c5d080c42e9e760ca9a18"
+    "@jaywoo0830a/logos": "https://codeload.github.com/jaywoo0830a/logos/tar.gz/refs/tags/v0.6.0",
+    "katex": "0.18.10"
   }
 }

@@ -1,4 +1,6 @@
 import { posix } from "node:path";
+import katex from "katex";
+import "katex/contrib/mhchem";
 import { kit } from "@jaywoo0830a/logos";
 import { fileURLToPath } from "node:url";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
@@ -7,9 +9,10 @@ const root = new URL("../", import.meta.url);
 const chapters = new URL("chapters/", root);
 const out = new URL("dist/", root);
 const inlineDir = new URL("inline/", out);
-const main = (await readdir(chapters)).filter((name) => /^(?:\d{2}|review\d+)\.md$/.test(name)).sort();
+const manuscript = /^(?:\d{2}|review\d+)\.md$/;
+const main = (await readdir(chapters)).filter((name) => manuscript.test(name)).sort();
 const solutions = (await readdir(new URL("solutions/", chapters)))
-  .filter((name) => /^\d{2}\.md$/.test(name))
+  .filter((name) => manuscript.test(name))
   .sort();
 const files = [...main, ...solutions.map((name) => "solutions/" + name)];
 for (const name of main.filter((name) => /^\d{2}\.md$/.test(name) && name !== "00.md")) {
@@ -43,6 +46,14 @@ if (!inlineOnly) await mkdir(new URL("solutions/", out), { recursive: true });
 if (embed) await mkdir(new URL("solutions/", inlineDir), { recursive: true });
 for (const file of files) {
   const source = await readFile(new URL(file, chapters), "utf8");
+  // 교재의 인라인 수식과 독립 수식을 검사하되 Markdown에는 원문을 유지한다.
+  for (const [, delimiter, expression] of source.matchAll(/(\$\$?)([^$]+?)\1/g)) {
+    try {
+      katex.renderToString(expression, { displayMode: delimiter === "$$", throwOnError: true });
+    } catch (error) {
+      throw new Error(file + " 수식 오류: " + error.message, { cause: error });
+    }
+  }
   for (const [, target] of source.matchAll(/\]\((\.[\w./-]+\.md)\)/g)) {
     if (!files.includes(posix.join(posix.dirname(file), target)))
       throw Error(file + "에서 연결할 수 없는 원고: " + target);
