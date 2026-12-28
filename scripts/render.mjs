@@ -10,13 +10,13 @@ const root = new URL("../", import.meta.url);
 const chapters = new URL("chapters/", root);
 const out = new URL("dist/", root);
 const inlineDir = new URL("inline/", out);
-const manuscript = /^(?:\d{2}|review\d+)\.md$/;
+const manuscript = /^(?:(?:mock|written)?\d{2}|review\d+|written)\.md$/;
 const main = (await readdir(chapters)).filter((name) => manuscript.test(name)).sort();
 const solutions = (await readdir(new URL("solutions/", chapters)))
   .filter((name) => manuscript.test(name))
   .sort();
 const files = [...main, ...solutions.map((name) => "solutions/" + name)];
-for (const name of main.filter((name) => /^\d{2}\.md$/.test(name) && name !== "00.md")) {
+for (const name of main.filter((name) => /^(?:mock|written)?\d{2}\.md$/.test(name) && name !== "00.md")) {
   if (!solutions.includes(name)) throw Error("해답 누락: " + name);
 }
 if (!main.length) throw Error("chapters/에 원고가 없습니다.");
@@ -53,7 +53,9 @@ for (const file of [...files, ...extras]) {
 }
 const pages = readingPages(manuscripts);
 for (const [name, content] of pages) {
-  extras.add(name);
+  // 모의고사 개별 페이지도 수식을 검사하고 본문과 같은 방식으로 그림을 치환한다.
+  if (name.startsWith("mock/") || name.startsWith("written/")) files.push(name);
+  else extras.add(name);
   manuscripts.set(name, content);
 }
 for (const [file, md] of manuscripts) {
@@ -83,8 +85,10 @@ async function figure(id) {
   return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
 }
 
-if (!inlineOnly) await mkdir(new URL("solutions/", out), { recursive: true });
-if (embed) await mkdir(new URL("solutions/", inlineDir), { recursive: true });
+for (const dir of ["solutions/", "mock/", "written/"]) {
+  if (!inlineOnly) await mkdir(new URL(dir, out), { recursive: true });
+  if (embed) await mkdir(new URL(dir, inlineDir), { recursive: true });
+}
 for (const file of files) {
   const source = manuscripts.get(file);
   // 교재의 인라인 수식과 독립 수식을 검사하되 Markdown에는 원문을 유지한다.
@@ -131,5 +135,5 @@ if (!inlineOnly) {
   await writeFile(new URL(".zip-files", out), paths.join("\n") + "\n");
 }
 console.log(
-  `원고 ${files.length}개 · 개별 페이지 ${pages.size}개 · 그림 ${cache.size}개 · ${inlineOnly ? "dist/inline/" : embed ? "dist/ 및 dist/inline/" : "dist/"}`,
+  `원고 ${main.length + solutions.length}개 · 개별 페이지 ${pages.size}개 · 그림 ${cache.size}개 · ${inlineOnly ? "dist/inline/" : embed ? "dist/ 및 dist/inline/" : "dist/"}`,
 );
