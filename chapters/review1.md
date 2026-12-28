@@ -2,7 +2,7 @@
 
 # 600문항 색인
 
-아래 숫자는 자료별 **문항 수**다. 한 문제에서 여러 개념을 묻더라도 정답을 결정하는 주된 지식에 한 번만 배정했다. 예를 들어 [02회 51번](./reference/sets/02.md#02회-51번)의 하한 환산은 01장, [07회 14번](./reference/sets/07.md#07회-14번)의 코드별 경보 상한은 12장, [08회 09번](./reference/sets/08.md#08회-09번)의 센서 산소 의존성은 14장이다. 비슷한 유형이 여러 회에 나온 경우 회차마다 따로 센다.
+아래 숫자는 자료별 **문항 수**다. 한 문제에서 여러 개념을 묻더라도 정답을 결정하는 주된 지식에 한 번만 배정했다. 예를 들어 [02회 51번](./reference/questions/02-51.md)의 하한 환산은 01장, [07회 14번](./reference/questions/07-14.md)의 코드별 경보 상한은 12장, [08회 09번](./reference/questions/08-09.md)의 센서 산소 의존성은 14장이다. 비슷한 유형이 여러 회에 나온 경우 회차마다 따로 센다.
 
 | 단원 | 01회 | 02회 | 03회 | 04회 | 05회 | 06회 | 07회 | 08회 | 09회 | 10회 | 계 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@
 
 ## 원본 파일 찾기
 
-두 자리 회차는 학생용 파일명 속 월이다. 예를 들어 [03회 08번](./reference/sets/03.md#03회-08번)은 가스기능사20270301(학생용).pdf의 8번이다. 같은 회차 안에서 문제 번호를 따라간다.
+두 자리 회차는 학생용 파일명 속 월이다. 예를 들어 [03회 08번](./reference/questions/03-08.md)은 가스기능사20270301(학생용).pdf의 8번이다. 같은 회차 안에서 문제 번호를 따라간다.
 
 ## 06　누출·중독과 작업 안전　·　59문항
 
@@ -32,16 +32,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [7](./reference/sets/01.md#01회-07번), [10](./reference/sets/01.md#01회-10번), [12](./reference/sets/01.md#01회-12번), [13](./reference/sets/01.md#01회-13번), [15](./reference/sets/01.md#01회-15번), [29](./reference/sets/01.md#01회-29번), [43](./reference/sets/01.md#01회-43번), [46](./reference/sets/01.md#01회-46번) |
-| 02회 | [6](./reference/sets/02.md#02회-06번), [25](./reference/sets/02.md#02회-25번), [28](./reference/sets/02.md#02회-28번), [30](./reference/sets/02.md#02회-30번) |
-| 03회 | [5](./reference/sets/03.md#03회-05번), [20](./reference/sets/03.md#03회-20번), [21](./reference/sets/03.md#03회-21번), [27](./reference/sets/03.md#03회-27번), [28](./reference/sets/03.md#03회-28번), [31](./reference/sets/03.md#03회-31번), [42](./reference/sets/03.md#03회-42번), [56](./reference/sets/03.md#03회-56번), [57](./reference/sets/03.md#03회-57번) |
-| 04회 | [7](./reference/sets/04.md#04회-07번), [24](./reference/sets/04.md#04회-24번), [52](./reference/sets/04.md#04회-52번) |
-| 05회 | [28](./reference/sets/05.md#05회-28번) |
-| 06회 | [2](./reference/sets/06.md#06회-02번), [15](./reference/sets/06.md#06회-15번), [20](./reference/sets/06.md#06회-20번), [25](./reference/sets/06.md#06회-25번), [27](./reference/sets/06.md#06회-27번), [30](./reference/sets/06.md#06회-30번), [48](./reference/sets/06.md#06회-48번) |
-| 07회 | [6](./reference/sets/07.md#07회-06번), [11](./reference/sets/07.md#07회-11번), [12](./reference/sets/07.md#07회-12번), [20](./reference/sets/07.md#07회-20번) |
-| 08회 | [3](./reference/sets/08.md#08회-03번), [4](./reference/sets/08.md#08회-04번), [7](./reference/sets/08.md#08회-07번), [11](./reference/sets/08.md#08회-11번), [26](./reference/sets/08.md#08회-26번), [28](./reference/sets/08.md#08회-28번) |
-| 09회 | [1](./reference/sets/09.md#09회-01번), [2](./reference/sets/09.md#09회-02번), [9](./reference/sets/09.md#09회-09번), [14](./reference/sets/09.md#09회-14번), [20](./reference/sets/09.md#09회-20번), [22](./reference/sets/09.md#09회-22번), [30](./reference/sets/09.md#09회-30번), [49](./reference/sets/09.md#09회-49번) |
-| 10회 | [4](./reference/sets/10.md#10회-04번), [14](./reference/sets/10.md#10회-14번), [17](./reference/sets/10.md#10회-17번), [23](./reference/sets/10.md#10회-23번), [24](./reference/sets/10.md#10회-24번), [27](./reference/sets/10.md#10회-27번), [30](./reference/sets/10.md#10회-30번), [38](./reference/sets/10.md#10회-38번), [49](./reference/sets/10.md#10회-49번) |
+| 01회 | [7](./reference/questions/01-07.md), [10](./reference/questions/01-10.md), [12](./reference/questions/01-12.md), [13](./reference/questions/01-13.md), [15](./reference/questions/01-15.md), [29](./reference/questions/01-29.md), [43](./reference/questions/01-43.md), [46](./reference/questions/01-46.md) |
+| 02회 | [6](./reference/questions/02-06.md), [25](./reference/questions/02-25.md), [28](./reference/questions/02-28.md), [30](./reference/questions/02-30.md) |
+| 03회 | [5](./reference/questions/03-05.md), [20](./reference/questions/03-20.md), [21](./reference/questions/03-21.md), [27](./reference/questions/03-27.md), [28](./reference/questions/03-28.md), [31](./reference/questions/03-31.md), [42](./reference/questions/03-42.md), [56](./reference/questions/03-56.md), [57](./reference/questions/03-57.md) |
+| 04회 | [7](./reference/questions/04-07.md), [24](./reference/questions/04-24.md), [52](./reference/questions/04-52.md) |
+| 05회 | [28](./reference/questions/05-28.md) |
+| 06회 | [2](./reference/questions/06-02.md), [15](./reference/questions/06-15.md), [20](./reference/questions/06-20.md), [25](./reference/questions/06-25.md), [27](./reference/questions/06-27.md), [30](./reference/questions/06-30.md), [48](./reference/questions/06-48.md) |
+| 07회 | [6](./reference/questions/07-06.md), [11](./reference/questions/07-11.md), [12](./reference/questions/07-12.md), [20](./reference/questions/07-20.md) |
+| 08회 | [3](./reference/questions/08-03.md), [4](./reference/questions/08-04.md), [7](./reference/questions/08-07.md), [11](./reference/questions/08-11.md), [26](./reference/questions/08-26.md), [28](./reference/questions/08-28.md) |
+| 09회 | [1](./reference/questions/09-01.md), [2](./reference/questions/09-02.md), [9](./reference/questions/09-09.md), [14](./reference/questions/09-14.md), [20](./reference/questions/09-20.md), [22](./reference/questions/09-22.md), [30](./reference/questions/09-30.md), [49](./reference/questions/09-49.md) |
+| 10회 | [4](./reference/questions/10-04.md), [14](./reference/questions/10-14.md), [17](./reference/questions/10-17.md), [23](./reference/questions/10-23.md), [24](./reference/questions/10-24.md), [27](./reference/questions/10-27.md), [30](./reference/questions/10-30.md), [38](./reference/questions/10-38.md), [49](./reference/questions/10-49.md) |
 
 ## 12　법규·KGS 기준과 운반　·　56문항
 
@@ -49,16 +49,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [4](./reference/sets/01.md#01회-04번), [8](./reference/sets/01.md#01회-08번), [30](./reference/sets/01.md#01회-30번), [31](./reference/sets/01.md#01회-31번), [49](./reference/sets/01.md#01회-49번), [54](./reference/sets/01.md#01회-54번), [57](./reference/sets/01.md#01회-57번), [58](./reference/sets/01.md#01회-58번) |
-| 02회 | [1](./reference/sets/02.md#02회-01번), [3](./reference/sets/02.md#02회-03번), [11](./reference/sets/02.md#02회-11번), [13](./reference/sets/02.md#02회-13번), [18](./reference/sets/02.md#02회-18번), [20](./reference/sets/02.md#02회-20번), [23](./reference/sets/02.md#02회-23번) |
-| 03회 | [4](./reference/sets/03.md#03회-04번), [35](./reference/sets/03.md#03회-35번), [48](./reference/sets/03.md#03회-48번), [53](./reference/sets/03.md#03회-53번) |
-| 04회 | [2](./reference/sets/04.md#04회-02번), [4](./reference/sets/04.md#04회-04번), [5](./reference/sets/04.md#04회-05번), [14](./reference/sets/04.md#04회-14번), [28](./reference/sets/04.md#04회-28번), [37](./reference/sets/04.md#04회-37번), [54](./reference/sets/04.md#04회-54번), [56](./reference/sets/04.md#04회-56번) |
-| 05회 | [2](./reference/sets/05.md#05회-02번), [4](./reference/sets/05.md#05회-04번), [5](./reference/sets/05.md#05회-05번), [7](./reference/sets/05.md#05회-07번), [10](./reference/sets/05.md#05회-10번), [13](./reference/sets/05.md#05회-13번), [15](./reference/sets/05.md#05회-15번), [18](./reference/sets/05.md#05회-18번), [23](./reference/sets/05.md#05회-23번), [24](./reference/sets/05.md#05회-24번), [29](./reference/sets/05.md#05회-29번) |
-| 06회 | [29](./reference/sets/06.md#06회-29번) |
-| 07회 | [2](./reference/sets/07.md#07회-02번), [4](./reference/sets/07.md#07회-04번), [8](./reference/sets/07.md#07회-08번), [14](./reference/sets/07.md#07회-14번), [16](./reference/sets/07.md#07회-16번), [30](./reference/sets/07.md#07회-30번), [44](./reference/sets/07.md#07회-44번) |
-| 08회 | [2](./reference/sets/08.md#08회-02번), [5](./reference/sets/08.md#08회-05번), [16](./reference/sets/08.md#08회-16번), [20](./reference/sets/08.md#08회-20번) |
-| 09회 | [3](./reference/sets/09.md#09회-03번), [8](./reference/sets/09.md#09회-08번), [21](./reference/sets/09.md#09회-21번) |
-| 10회 | [10](./reference/sets/10.md#10회-10번), [28](./reference/sets/10.md#10회-28번), [58](./reference/sets/10.md#10회-58번) |
+| 01회 | [4](./reference/questions/01-04.md), [8](./reference/questions/01-08.md), [30](./reference/questions/01-30.md), [31](./reference/questions/01-31.md), [49](./reference/questions/01-49.md), [54](./reference/questions/01-54.md), [57](./reference/questions/01-57.md), [58](./reference/questions/01-58.md) |
+| 02회 | [1](./reference/questions/02-01.md), [3](./reference/questions/02-03.md), [11](./reference/questions/02-11.md), [13](./reference/questions/02-13.md), [18](./reference/questions/02-18.md), [20](./reference/questions/02-20.md), [23](./reference/questions/02-23.md) |
+| 03회 | [4](./reference/questions/03-04.md), [35](./reference/questions/03-35.md), [48](./reference/questions/03-48.md), [53](./reference/questions/03-53.md) |
+| 04회 | [2](./reference/questions/04-02.md), [4](./reference/questions/04-04.md), [5](./reference/questions/04-05.md), [14](./reference/questions/04-14.md), [28](./reference/questions/04-28.md), [37](./reference/questions/04-37.md), [54](./reference/questions/04-54.md), [56](./reference/questions/04-56.md) |
+| 05회 | [2](./reference/questions/05-02.md), [4](./reference/questions/05-04.md), [5](./reference/questions/05-05.md), [7](./reference/questions/05-07.md), [10](./reference/questions/05-10.md), [13](./reference/questions/05-13.md), [15](./reference/questions/05-15.md), [18](./reference/questions/05-18.md), [23](./reference/questions/05-23.md), [24](./reference/questions/05-24.md), [29](./reference/questions/05-29.md) |
+| 06회 | [29](./reference/questions/06-29.md) |
+| 07회 | [2](./reference/questions/07-02.md), [4](./reference/questions/07-04.md), [8](./reference/questions/07-08.md), [14](./reference/questions/07-14.md), [16](./reference/questions/07-16.md), [30](./reference/questions/07-30.md), [44](./reference/questions/07-44.md) |
+| 08회 | [2](./reference/questions/08-02.md), [5](./reference/questions/08-05.md), [16](./reference/questions/08-16.md), [20](./reference/questions/08-20.md) |
+| 09회 | [3](./reference/questions/09-03.md), [8](./reference/questions/09-08.md), [21](./reference/questions/09-21.md) |
+| 10회 | [10](./reference/questions/10-10.md), [28](./reference/questions/10-28.md), [58](./reference/questions/10-58.md) |
 
 ## 02　압력·온도와 기체의 양　·　55문항
 
@@ -66,16 +66,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [2](./reference/sets/01.md#01회-02번), [28](./reference/sets/01.md#01회-28번), [55](./reference/sets/01.md#01회-55번) |
-| 02회 | [19](./reference/sets/02.md#02회-19번), [49](./reference/sets/02.md#02회-49번), [50](./reference/sets/02.md#02회-50번), [52](./reference/sets/02.md#02회-52번), [53](./reference/sets/02.md#02회-53번), [55](./reference/sets/02.md#02회-55번) |
-| 03회 | [2](./reference/sets/03.md#03회-02번), [17](./reference/sets/03.md#03회-17번), [19](./reference/sets/03.md#03회-19번), [60](./reference/sets/03.md#03회-60번) |
-| 04회 | [23](./reference/sets/04.md#04회-23번), [35](./reference/sets/04.md#04회-35번), [49](./reference/sets/04.md#04회-49번), [53](./reference/sets/04.md#04회-53번), [55](./reference/sets/04.md#04회-55번), [59](./reference/sets/04.md#04회-59번), [60](./reference/sets/04.md#04회-60번) |
-| 05회 | [47](./reference/sets/05.md#05회-47번), [51](./reference/sets/05.md#05회-51번), [53](./reference/sets/05.md#05회-53번), [54](./reference/sets/05.md#05회-54번) |
-| 06회 | [13](./reference/sets/06.md#06회-13번), [39](./reference/sets/06.md#06회-39번), [47](./reference/sets/06.md#06회-47번), [51](./reference/sets/06.md#06회-51번), [53](./reference/sets/06.md#06회-53번), [56](./reference/sets/06.md#06회-56번), [58](./reference/sets/06.md#06회-58번) |
-| 07회 | [10](./reference/sets/07.md#07회-10번), [38](./reference/sets/07.md#07회-38번), [48](./reference/sets/07.md#07회-48번), [50](./reference/sets/07.md#07회-50번), [57](./reference/sets/07.md#07회-57번), [58](./reference/sets/07.md#07회-58번), [60](./reference/sets/07.md#07회-60번) |
-| 08회 | [29](./reference/sets/08.md#08회-29번), [46](./reference/sets/08.md#08회-46번), [47](./reference/sets/08.md#08회-47번), [48](./reference/sets/08.md#08회-48번), [49](./reference/sets/08.md#08회-49번), [51](./reference/sets/08.md#08회-51번), [53](./reference/sets/08.md#08회-53번), [58](./reference/sets/08.md#08회-58번) |
-| 09회 | [46](./reference/sets/09.md#09회-46번), [53](./reference/sets/09.md#09회-53번), [59](./reference/sets/09.md#09회-59번) |
-| 10회 | [32](./reference/sets/10.md#10회-32번), [46](./reference/sets/10.md#10회-46번), [51](./reference/sets/10.md#10회-51번), [54](./reference/sets/10.md#10회-54번), [55](./reference/sets/10.md#10회-55번), [59](./reference/sets/10.md#10회-59번) |
+| 01회 | [2](./reference/questions/01-02.md), [28](./reference/questions/01-28.md), [55](./reference/questions/01-55.md) |
+| 02회 | [19](./reference/questions/02-19.md), [49](./reference/questions/02-49.md), [50](./reference/questions/02-50.md), [52](./reference/questions/02-52.md), [53](./reference/questions/02-53.md), [55](./reference/questions/02-55.md) |
+| 03회 | [2](./reference/questions/03-02.md), [17](./reference/questions/03-17.md), [19](./reference/questions/03-19.md), [60](./reference/questions/03-60.md) |
+| 04회 | [23](./reference/questions/04-23.md), [35](./reference/questions/04-35.md), [49](./reference/questions/04-49.md), [53](./reference/questions/04-53.md), [55](./reference/questions/04-55.md), [59](./reference/questions/04-59.md), [60](./reference/questions/04-60.md) |
+| 05회 | [47](./reference/questions/05-47.md), [51](./reference/questions/05-51.md), [53](./reference/questions/05-53.md), [54](./reference/questions/05-54.md) |
+| 06회 | [13](./reference/questions/06-13.md), [39](./reference/questions/06-39.md), [47](./reference/questions/06-47.md), [51](./reference/questions/06-51.md), [53](./reference/questions/06-53.md), [56](./reference/questions/06-56.md), [58](./reference/questions/06-58.md) |
+| 07회 | [10](./reference/questions/07-10.md), [38](./reference/questions/07-38.md), [48](./reference/questions/07-48.md), [50](./reference/questions/07-50.md), [57](./reference/questions/07-57.md), [58](./reference/questions/07-58.md), [60](./reference/questions/07-60.md) |
+| 08회 | [29](./reference/questions/08-29.md), [46](./reference/questions/08-46.md), [47](./reference/questions/08-47.md), [48](./reference/questions/08-48.md), [49](./reference/questions/08-49.md), [51](./reference/questions/08-51.md), [53](./reference/questions/08-53.md), [58](./reference/questions/08-58.md) |
+| 09회 | [46](./reference/questions/09-46.md), [53](./reference/questions/09-53.md), [59](./reference/questions/09-59.md) |
+| 10회 | [32](./reference/questions/10-32.md), [46](./reference/questions/10-46.md), [51](./reference/questions/10-51.md), [54](./reference/questions/10-54.md), [55](./reference/questions/10-55.md), [59](./reference/questions/10-59.md) |
 
 ## 05　용기·저장탱크와 충전량　·　52문항
 
@@ -83,16 +83,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [6](./reference/sets/01.md#01회-06번), [16](./reference/sets/01.md#01회-16번), [20](./reference/sets/01.md#01회-20번), [23](./reference/sets/01.md#01회-23번), [35](./reference/sets/01.md#01회-35번), [36](./reference/sets/01.md#01회-36번), [59](./reference/sets/01.md#01회-59번) |
-| 02회 | [12](./reference/sets/02.md#02회-12번), [24](./reference/sets/02.md#02회-24번) |
-| 03회 | [6](./reference/sets/03.md#03회-06번), [10](./reference/sets/03.md#03회-10번), [12](./reference/sets/03.md#03회-12번), [24](./reference/sets/03.md#03회-24번), [37](./reference/sets/03.md#03회-37번), [45](./reference/sets/03.md#03회-45번) |
-| 04회 | [3](./reference/sets/04.md#04회-03번), [9](./reference/sets/04.md#04회-09번), [10](./reference/sets/04.md#04회-10번), [16](./reference/sets/04.md#04회-16번), [21](./reference/sets/04.md#04회-21번), [29](./reference/sets/04.md#04회-29번), [30](./reference/sets/04.md#04회-30번), [33](./reference/sets/04.md#04회-33번), [38](./reference/sets/04.md#04회-38번) |
-| 05회 | [6](./reference/sets/05.md#05회-06번), [8](./reference/sets/05.md#05회-08번), [25](./reference/sets/05.md#05회-25번), [43](./reference/sets/05.md#05회-43번), [59](./reference/sets/05.md#05회-59번) |
-| 06회 | [1](./reference/sets/06.md#06회-01번), [3](./reference/sets/06.md#06회-03번), [8](./reference/sets/06.md#06회-08번), [11](./reference/sets/06.md#06회-11번), [17](./reference/sets/06.md#06회-17번), [18](./reference/sets/06.md#06회-18번), [52](./reference/sets/06.md#06회-52번) |
-| 07회 | [1](./reference/sets/07.md#07회-01번), [3](./reference/sets/07.md#07회-03번), [34](./reference/sets/07.md#07회-34번), [39](./reference/sets/07.md#07회-39번) |
-| 08회 | [1](./reference/sets/08.md#08회-01번), [14](./reference/sets/08.md#08회-14번), [22](./reference/sets/08.md#08회-22번), [57](./reference/sets/08.md#08회-57번) |
-| 09회 | [4](./reference/sets/09.md#09회-04번), [16](./reference/sets/09.md#09회-16번), [25](./reference/sets/09.md#09회-25번), [27](./reference/sets/09.md#09회-27번), [36](./reference/sets/09.md#09회-36번), [57](./reference/sets/09.md#09회-57번) |
-| 10회 | [2](./reference/sets/10.md#10회-02번), [33](./reference/sets/10.md#10회-33번) |
+| 01회 | [6](./reference/questions/01-06.md), [16](./reference/questions/01-16.md), [20](./reference/questions/01-20.md), [23](./reference/questions/01-23.md), [35](./reference/questions/01-35.md), [36](./reference/questions/01-36.md), [59](./reference/questions/01-59.md) |
+| 02회 | [12](./reference/questions/02-12.md), [24](./reference/questions/02-24.md) |
+| 03회 | [6](./reference/questions/03-06.md), [10](./reference/questions/03-10.md), [12](./reference/questions/03-12.md), [24](./reference/questions/03-24.md), [37](./reference/questions/03-37.md), [45](./reference/questions/03-45.md) |
+| 04회 | [3](./reference/questions/04-03.md), [9](./reference/questions/04-09.md), [10](./reference/questions/04-10.md), [16](./reference/questions/04-16.md), [21](./reference/questions/04-21.md), [29](./reference/questions/04-29.md), [30](./reference/questions/04-30.md), [33](./reference/questions/04-33.md), [38](./reference/questions/04-38.md) |
+| 05회 | [6](./reference/questions/05-06.md), [8](./reference/questions/05-08.md), [25](./reference/questions/05-25.md), [43](./reference/questions/05-43.md), [59](./reference/questions/05-59.md) |
+| 06회 | [1](./reference/questions/06-01.md), [3](./reference/questions/06-03.md), [8](./reference/questions/06-08.md), [11](./reference/questions/06-11.md), [17](./reference/questions/06-17.md), [18](./reference/questions/06-18.md), [52](./reference/questions/06-52.md) |
+| 07회 | [1](./reference/questions/07-01.md), [3](./reference/questions/07-03.md), [34](./reference/questions/07-34.md), [39](./reference/questions/07-39.md) |
+| 08회 | [1](./reference/questions/08-01.md), [14](./reference/questions/08-14.md), [22](./reference/questions/08-22.md), [57](./reference/questions/08-57.md) |
+| 09회 | [4](./reference/questions/09-04.md), [16](./reference/questions/09-16.md), [25](./reference/questions/09-25.md), [27](./reference/questions/09-27.md), [36](./reference/questions/09-36.md), [57](./reference/questions/09-57.md) |
+| 10회 | [2](./reference/questions/10-02.md), [33](./reference/questions/10-33.md) |
 
 ## 01　연소와 폭발범위　·　48문항
 
@@ -100,16 +100,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [14](./reference/sets/01.md#01회-14번), [24](./reference/sets/01.md#01회-24번), [26](./reference/sets/01.md#01회-26번), [34](./reference/sets/01.md#01회-34번), [56](./reference/sets/01.md#01회-56번), [60](./reference/sets/01.md#01회-60번) |
-| 02회 | [14](./reference/sets/02.md#02회-14번), [15](./reference/sets/02.md#02회-15번), [27](./reference/sets/02.md#02회-27번), [51](./reference/sets/02.md#02회-51번), [60](./reference/sets/02.md#02회-60번) |
-| 03회 | [3](./reference/sets/03.md#03회-03번), [7](./reference/sets/03.md#03회-07번), [18](./reference/sets/03.md#03회-18번), [26](./reference/sets/03.md#03회-26번), [41](./reference/sets/03.md#03회-41번), [47](./reference/sets/03.md#03회-47번) |
-| 04회 | [1](./reference/sets/04.md#04회-01번), [11](./reference/sets/04.md#04회-11번), [15](./reference/sets/04.md#04회-15번), [50](./reference/sets/04.md#04회-50번) |
-| 05회 | [1](./reference/sets/05.md#05회-01번), [9](./reference/sets/05.md#05회-09번), [14](./reference/sets/05.md#05회-14번), [19](./reference/sets/05.md#05회-19번), [20](./reference/sets/05.md#05회-20번), [37](./reference/sets/05.md#05회-37번) |
-| 06회 | [9](./reference/sets/06.md#06회-09번), [12](./reference/sets/06.md#06회-12번), [54](./reference/sets/06.md#06회-54번) |
-| 07회 | [7](./reference/sets/07.md#07회-07번), [18](./reference/sets/07.md#07회-18번), [22](./reference/sets/07.md#07회-22번), [28](./reference/sets/07.md#07회-28번), [36](./reference/sets/07.md#07회-36번), [55](./reference/sets/07.md#07회-55번) |
-| 08회 | [6](./reference/sets/08.md#08회-06번), [30](./reference/sets/08.md#08회-30번), [37](./reference/sets/08.md#08회-37번), [38](./reference/sets/08.md#08회-38번), [56](./reference/sets/08.md#08회-56번) |
-| 09회 | [12](./reference/sets/09.md#09회-12번), [17](./reference/sets/09.md#09회-17번) |
-| 10회 | [6](./reference/sets/10.md#10회-06번), [13](./reference/sets/10.md#10회-13번), [19](./reference/sets/10.md#10회-19번), [57](./reference/sets/10.md#10회-57번), [60](./reference/sets/10.md#10회-60번) |
+| 01회 | [14](./reference/questions/01-14.md), [24](./reference/questions/01-24.md), [26](./reference/questions/01-26.md), [34](./reference/questions/01-34.md), [56](./reference/questions/01-56.md), [60](./reference/questions/01-60.md) |
+| 02회 | [14](./reference/questions/02-14.md), [15](./reference/questions/02-15.md), [27](./reference/questions/02-27.md), [51](./reference/questions/02-51.md), [60](./reference/questions/02-60.md) |
+| 03회 | [3](./reference/questions/03-03.md), [7](./reference/questions/03-07.md), [18](./reference/questions/03-18.md), [26](./reference/questions/03-26.md), [41](./reference/questions/03-41.md), [47](./reference/questions/03-47.md) |
+| 04회 | [1](./reference/questions/04-01.md), [11](./reference/questions/04-11.md), [15](./reference/questions/04-15.md), [50](./reference/questions/04-50.md) |
+| 05회 | [1](./reference/questions/05-01.md), [9](./reference/questions/05-09.md), [14](./reference/questions/05-14.md), [19](./reference/questions/05-19.md), [20](./reference/questions/05-20.md), [37](./reference/questions/05-37.md) |
+| 06회 | [9](./reference/questions/06-09.md), [12](./reference/questions/06-12.md), [54](./reference/questions/06-54.md) |
+| 07회 | [7](./reference/questions/07-07.md), [18](./reference/questions/07-18.md), [22](./reference/questions/07-22.md), [28](./reference/questions/07-28.md), [36](./reference/questions/07-36.md), [55](./reference/questions/07-55.md) |
+| 08회 | [6](./reference/questions/08-06.md), [30](./reference/questions/08-30.md), [37](./reference/questions/08-37.md), [38](./reference/questions/08-38.md), [56](./reference/questions/08-56.md) |
+| 09회 | [12](./reference/questions/09-12.md), [17](./reference/questions/09-17.md) |
+| 10회 | [6](./reference/questions/10-06.md), [13](./reference/questions/10-13.md), [19](./reference/questions/10-19.md), [57](./reference/questions/10-57.md), [60](./reference/questions/10-60.md) |
 
 ## 04　열과 상태 변화 · 기화기와 냉동기　·　45문항
 
@@ -117,16 +117,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [11](./reference/sets/01.md#01회-11번), [19](./reference/sets/01.md#01회-19번), [33](./reference/sets/01.md#01회-33번), [48](./reference/sets/01.md#01회-48번) |
-| 02회 | [41](./reference/sets/02.md#02회-41번), [44](./reference/sets/02.md#02회-44번), [47](./reference/sets/02.md#02회-47번), [54](./reference/sets/02.md#02회-54번), [57](./reference/sets/02.md#02회-57번) |
-| 03회 | [25](./reference/sets/03.md#03회-25번), [33](./reference/sets/03.md#03회-33번), [49](./reference/sets/03.md#03회-49번), [51](./reference/sets/03.md#03회-51번), [59](./reference/sets/03.md#03회-59번) |
-| 04회 | [45](./reference/sets/04.md#04회-45번), [48](./reference/sets/04.md#04회-48번) |
-| 05회 | [30](./reference/sets/05.md#05회-30번), [33](./reference/sets/05.md#05회-33번), [35](./reference/sets/05.md#05회-35번), [48](./reference/sets/05.md#05회-48번), [57](./reference/sets/05.md#05회-57번) |
-| 06회 | [23](./reference/sets/06.md#06회-23번), [24](./reference/sets/06.md#06회-24번), [36](./reference/sets/06.md#06회-36번), [42](./reference/sets/06.md#06회-42번), [44](./reference/sets/06.md#06회-44번), [57](./reference/sets/06.md#06회-57번) |
-| 07회 | [46](./reference/sets/07.md#07회-46번) |
-| 08회 | [25](./reference/sets/08.md#08회-25번), [39](./reference/sets/08.md#08회-39번), [40](./reference/sets/08.md#08회-40번), [41](./reference/sets/08.md#08회-41번), [50](./reference/sets/08.md#08회-50번), [54](./reference/sets/08.md#08회-54번) |
-| 09회 | [13](./reference/sets/09.md#09회-13번), [40](./reference/sets/09.md#09회-40번), [44](./reference/sets/09.md#09회-44번), [50](./reference/sets/09.md#09회-50번), [60](./reference/sets/09.md#09회-60번) |
-| 10회 | [3](./reference/sets/10.md#10회-03번), [34](./reference/sets/10.md#10회-34번), [45](./reference/sets/10.md#10회-45번), [50](./reference/sets/10.md#10회-50번), [52](./reference/sets/10.md#10회-52번), [56](./reference/sets/10.md#10회-56번) |
+| 01회 | [11](./reference/questions/01-11.md), [19](./reference/questions/01-19.md), [33](./reference/questions/01-33.md), [48](./reference/questions/01-48.md) |
+| 02회 | [41](./reference/questions/02-41.md), [44](./reference/questions/02-44.md), [47](./reference/questions/02-47.md), [54](./reference/questions/02-54.md), [57](./reference/questions/02-57.md) |
+| 03회 | [25](./reference/questions/03-25.md), [33](./reference/questions/03-33.md), [49](./reference/questions/03-49.md), [51](./reference/questions/03-51.md), [59](./reference/questions/03-59.md) |
+| 04회 | [45](./reference/questions/04-45.md), [48](./reference/questions/04-48.md) |
+| 05회 | [30](./reference/questions/05-30.md), [33](./reference/questions/05-33.md), [35](./reference/questions/05-35.md), [48](./reference/questions/05-48.md), [57](./reference/questions/05-57.md) |
+| 06회 | [23](./reference/questions/06-23.md), [24](./reference/questions/06-24.md), [36](./reference/questions/06-36.md), [42](./reference/questions/06-42.md), [44](./reference/questions/06-44.md), [57](./reference/questions/06-57.md) |
+| 07회 | [46](./reference/questions/07-46.md) |
+| 08회 | [25](./reference/questions/08-25.md), [39](./reference/questions/08-39.md), [40](./reference/questions/08-40.md), [41](./reference/questions/08-41.md), [50](./reference/questions/08-50.md), [54](./reference/questions/08-54.md) |
+| 09회 | [13](./reference/questions/09-13.md), [40](./reference/questions/09-40.md), [44](./reference/questions/09-44.md), [50](./reference/questions/09-50.md), [60](./reference/questions/09-60.md) |
+| 10회 | [3](./reference/questions/10-03.md), [34](./reference/questions/10-34.md), [45](./reference/questions/10-45.md), [50](./reference/questions/10-50.md), [52](./reference/questions/10-52.md), [56](./reference/questions/10-56.md) |
 
 ## 09　배관·매설·밸브와 정압기　·　41문항
 
@@ -134,16 +134,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [51](./reference/sets/01.md#01회-51번), [52](./reference/sets/01.md#01회-52번) |
-| 02회 | [4](./reference/sets/02.md#02회-04번), [17](./reference/sets/02.md#02회-17번), [37](./reference/sets/02.md#02회-37번), [39](./reference/sets/02.md#02회-39번), [43](./reference/sets/02.md#02회-43번), [56](./reference/sets/02.md#02회-56번) |
-| 03회 | [9](./reference/sets/03.md#03회-09번), [22](./reference/sets/03.md#03회-22번), [54](./reference/sets/03.md#03회-54번) |
-| 04회 | [18](./reference/sets/04.md#04회-18번), [20](./reference/sets/04.md#04회-20번), [25](./reference/sets/04.md#04회-25번), [27](./reference/sets/04.md#04회-27번), [34](./reference/sets/04.md#04회-34번), [40](./reference/sets/04.md#04회-40번), [57](./reference/sets/04.md#04회-57번) |
-| 05회 | [17](./reference/sets/05.md#05회-17번), [26](./reference/sets/05.md#05회-26번) |
-| 06회 | [5](./reference/sets/06.md#06회-05번), [7](./reference/sets/06.md#06회-07번), [21](./reference/sets/06.md#06회-21번), [34](./reference/sets/06.md#06회-34번) |
-| 07회 | [21](./reference/sets/07.md#07회-21번), [27](./reference/sets/07.md#07회-27번), [35](./reference/sets/07.md#07회-35번) |
-| 08회 | [8](./reference/sets/08.md#08회-08번), [12](./reference/sets/08.md#08회-12번), [24](./reference/sets/08.md#08회-24번), [35](./reference/sets/08.md#08회-35번), [42](./reference/sets/08.md#08회-42번) |
-| 09회 | [5](./reference/sets/09.md#09회-05번), [6](./reference/sets/09.md#09회-06번), [7](./reference/sets/09.md#09회-07번), [11](./reference/sets/09.md#09회-11번), [19](./reference/sets/09.md#09회-19번), [35](./reference/sets/09.md#09회-35번) |
-| 10회 | [9](./reference/sets/10.md#10회-09번), [26](./reference/sets/10.md#10회-26번), [41](./reference/sets/10.md#10회-41번) |
+| 01회 | [51](./reference/questions/01-51.md), [52](./reference/questions/01-52.md) |
+| 02회 | [4](./reference/questions/02-04.md), [17](./reference/questions/02-17.md), [37](./reference/questions/02-37.md), [39](./reference/questions/02-39.md), [43](./reference/questions/02-43.md), [56](./reference/questions/02-56.md) |
+| 03회 | [9](./reference/questions/03-09.md), [22](./reference/questions/03-22.md), [54](./reference/questions/03-54.md) |
+| 04회 | [18](./reference/questions/04-18.md), [20](./reference/questions/04-20.md), [25](./reference/questions/04-25.md), [27](./reference/questions/04-27.md), [34](./reference/questions/04-34.md), [40](./reference/questions/04-40.md), [57](./reference/questions/04-57.md) |
+| 05회 | [17](./reference/questions/05-17.md), [26](./reference/questions/05-26.md) |
+| 06회 | [5](./reference/questions/06-05.md), [7](./reference/questions/06-07.md), [21](./reference/questions/06-21.md), [34](./reference/questions/06-34.md) |
+| 07회 | [21](./reference/questions/07-21.md), [27](./reference/questions/07-27.md), [35](./reference/questions/07-35.md) |
+| 08회 | [8](./reference/questions/08-08.md), [12](./reference/questions/08-12.md), [24](./reference/questions/08-24.md), [35](./reference/questions/08-35.md), [42](./reference/questions/08-42.md) |
+| 09회 | [5](./reference/questions/09-05.md), [6](./reference/questions/09-06.md), [7](./reference/questions/09-07.md), [11](./reference/questions/09-11.md), [19](./reference/questions/09-19.md), [35](./reference/questions/09-35.md) |
+| 10회 | [9](./reference/questions/10-09.md), [26](./reference/questions/10-26.md), [41](./reference/questions/10-41.md) |
 
 ## 10　압축기·펌프와 동력　·　41문항
 
@@ -151,16 +151,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [25](./reference/sets/01.md#01회-25번), [27](./reference/sets/01.md#01회-27번), [32](./reference/sets/01.md#01회-32번), [38](./reference/sets/01.md#01회-38번), [42](./reference/sets/01.md#01회-42번), [44](./reference/sets/01.md#01회-44번) |
-| 02회 | [32](./reference/sets/02.md#02회-32번), [35](./reference/sets/02.md#02회-35번), [42](./reference/sets/02.md#02회-42번) |
-| 03회 | [11](./reference/sets/03.md#03회-11번), [30](./reference/sets/03.md#03회-30번), [55](./reference/sets/03.md#03회-55번) |
-| 04회 | [31](./reference/sets/04.md#04회-31번), [32](./reference/sets/04.md#04회-32번) |
-| 05회 | [31](./reference/sets/05.md#05회-31번), [32](./reference/sets/05.md#05회-32번), [41](./reference/sets/05.md#05회-41번), [44](./reference/sets/05.md#05회-44번), [45](./reference/sets/05.md#05회-45번) |
-| 06회 | [14](./reference/sets/06.md#06회-14번), [31](./reference/sets/06.md#06회-31번), [32](./reference/sets/06.md#06회-32번) |
-| 07회 | [31](./reference/sets/07.md#07회-31번), [32](./reference/sets/07.md#07회-32번), [33](./reference/sets/07.md#07회-33번), [37](./reference/sets/07.md#07회-37번) |
-| 08회 | [15](./reference/sets/08.md#08회-15번), [31](./reference/sets/08.md#08회-31번), [32](./reference/sets/08.md#08회-32번), [43](./reference/sets/08.md#08회-43번), [44](./reference/sets/08.md#08회-44번) |
-| 09회 | [31](./reference/sets/09.md#09회-31번), [32](./reference/sets/09.md#09회-32번), [34](./reference/sets/09.md#09회-34번), [45](./reference/sets/09.md#09회-45번) |
-| 10회 | [5](./reference/sets/10.md#10회-05번), [22](./reference/sets/10.md#10회-22번), [29](./reference/sets/10.md#10회-29번), [31](./reference/sets/10.md#10회-31번), [36](./reference/sets/10.md#10회-36번), [44](./reference/sets/10.md#10회-44번) |
+| 01회 | [25](./reference/questions/01-25.md), [27](./reference/questions/01-27.md), [32](./reference/questions/01-32.md), [38](./reference/questions/01-38.md), [42](./reference/questions/01-42.md), [44](./reference/questions/01-44.md) |
+| 02회 | [32](./reference/questions/02-32.md), [35](./reference/questions/02-35.md), [42](./reference/questions/02-42.md) |
+| 03회 | [11](./reference/questions/03-11.md), [30](./reference/questions/03-30.md), [55](./reference/questions/03-55.md) |
+| 04회 | [31](./reference/questions/04-31.md), [32](./reference/questions/04-32.md) |
+| 05회 | [31](./reference/questions/05-31.md), [32](./reference/questions/05-32.md), [41](./reference/questions/05-41.md), [44](./reference/questions/05-44.md), [45](./reference/questions/05-45.md) |
+| 06회 | [14](./reference/questions/06-14.md), [31](./reference/questions/06-31.md), [32](./reference/questions/06-32.md) |
+| 07회 | [31](./reference/questions/07-31.md), [32](./reference/questions/07-32.md), [33](./reference/questions/07-33.md), [37](./reference/questions/07-37.md) |
+| 08회 | [15](./reference/questions/08-15.md), [31](./reference/questions/08-31.md), [32](./reference/questions/08-32.md), [43](./reference/questions/08-43.md), [44](./reference/questions/08-44.md) |
+| 09회 | [31](./reference/questions/09-31.md), [32](./reference/questions/09-32.md), [34](./reference/questions/09-34.md), [45](./reference/questions/09-45.md) |
+| 10회 | [5](./reference/questions/10-05.md), [22](./reference/questions/10-22.md), [29](./reference/questions/10-29.md), [31](./reference/questions/10-31.md), [36](./reference/questions/10-36.md), [44](./reference/questions/10-44.md) |
 
 ## 08　강판·재료 손상·부식과 검사　·　40문항
 
@@ -168,16 +168,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [5](./reference/sets/01.md#01회-05번), [17](./reference/sets/01.md#01회-17번), [18](./reference/sets/01.md#01회-18번), [50](./reference/sets/01.md#01회-50번), [53](./reference/sets/01.md#01회-53번) |
-| 02회 | [2](./reference/sets/02.md#02회-02번), [21](./reference/sets/02.md#02회-21번), [33](./reference/sets/02.md#02회-33번), [34](./reference/sets/02.md#02회-34번), [36](./reference/sets/02.md#02회-36번), [46](./reference/sets/02.md#02회-46번) |
-| 03회 | [16](./reference/sets/03.md#03회-16번), [36](./reference/sets/03.md#03회-36번), [39](./reference/sets/03.md#03회-39번), [43](./reference/sets/03.md#03회-43번), [44](./reference/sets/03.md#03회-44번) |
-| 04회 | [6](./reference/sets/04.md#04회-06번), [26](./reference/sets/04.md#04회-26번), [42](./reference/sets/04.md#04회-42번) |
-| 05회 | [34](./reference/sets/05.md#05회-34번), [56](./reference/sets/05.md#05회-56번), [58](./reference/sets/05.md#05회-58번) |
-| 06회 | [6](./reference/sets/06.md#06회-06번), [16](./reference/sets/06.md#06회-16번), [26](./reference/sets/06.md#06회-26번), [33](./reference/sets/06.md#06회-33번), [35](./reference/sets/06.md#06회-35번), [60](./reference/sets/06.md#06회-60번) |
-| 07회 | [17](./reference/sets/07.md#07회-17번), [26](./reference/sets/07.md#07회-26번), [41](./reference/sets/07.md#07회-41번), [59](./reference/sets/07.md#07회-59번) |
-| 08회 | [19](./reference/sets/08.md#08회-19번), [27](./reference/sets/08.md#08회-27번), [33](./reference/sets/08.md#08회-33번) |
-| 09회 | [33](./reference/sets/09.md#09회-33번), [48](./reference/sets/09.md#09회-48번) |
-| 10회 | [12](./reference/sets/10.md#10회-12번), [25](./reference/sets/10.md#10회-25번), [35](./reference/sets/10.md#10회-35번) |
+| 01회 | [5](./reference/questions/01-05.md), [17](./reference/questions/01-17.md), [18](./reference/questions/01-18.md), [50](./reference/questions/01-50.md), [53](./reference/questions/01-53.md) |
+| 02회 | [2](./reference/questions/02-02.md), [21](./reference/questions/02-21.md), [33](./reference/questions/02-33.md), [34](./reference/questions/02-34.md), [36](./reference/questions/02-36.md), [46](./reference/questions/02-46.md) |
+| 03회 | [16](./reference/questions/03-16.md), [36](./reference/questions/03-36.md), [39](./reference/questions/03-39.md), [43](./reference/questions/03-43.md), [44](./reference/questions/03-44.md) |
+| 04회 | [6](./reference/questions/04-06.md), [26](./reference/questions/04-26.md), [42](./reference/questions/04-42.md) |
+| 05회 | [34](./reference/questions/05-34.md), [56](./reference/questions/05-56.md), [58](./reference/questions/05-58.md) |
+| 06회 | [6](./reference/questions/06-06.md), [16](./reference/questions/06-16.md), [26](./reference/questions/06-26.md), [33](./reference/questions/06-33.md), [35](./reference/questions/06-35.md), [60](./reference/questions/06-60.md) |
+| 07회 | [17](./reference/questions/07-17.md), [26](./reference/questions/07-26.md), [41](./reference/questions/07-41.md), [59](./reference/questions/07-59.md) |
+| 08회 | [19](./reference/questions/08-19.md), [27](./reference/questions/08-27.md), [33](./reference/questions/08-33.md) |
+| 09회 | [33](./reference/questions/09-33.md), [48](./reference/questions/09-48.md) |
+| 10회 | [12](./reference/questions/10-12.md), [25](./reference/questions/10-25.md), [35](./reference/questions/10-35.md) |
 
 ## 11　정전기·방폭·차단과 압력 보호　·　38문항
 
@@ -185,16 +185,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [1](./reference/sets/01.md#01회-01번), [47](./reference/sets/01.md#01회-47번) |
-| 02회 | [5](./reference/sets/02.md#02회-05번), [7](./reference/sets/02.md#02회-07번), [9](./reference/sets/02.md#02회-09번), [10](./reference/sets/02.md#02회-10번), [26](./reference/sets/02.md#02회-26번), [29](./reference/sets/02.md#02회-29번), [31](./reference/sets/02.md#02회-31번) |
-| 03회 | [1](./reference/sets/03.md#03회-01번) |
-| 04회 | [8](./reference/sets/04.md#04회-08번), [19](./reference/sets/04.md#04회-19번) |
-| 05회 | [3](./reference/sets/05.md#05회-03번), [22](./reference/sets/05.md#05회-22번), [27](./reference/sets/05.md#05회-27번), [49](./reference/sets/05.md#05회-49번) |
-| 06회 | [19](./reference/sets/06.md#06회-19번), [22](./reference/sets/06.md#06회-22번) |
-| 07회 | [15](./reference/sets/07.md#07회-15번), [19](./reference/sets/07.md#07회-19번), [23](./reference/sets/07.md#07회-23번), [25](./reference/sets/07.md#07회-25번), [29](./reference/sets/07.md#07회-29번) |
-| 08회 | [13](./reference/sets/08.md#08회-13번), [18](./reference/sets/08.md#08회-18번), [21](./reference/sets/08.md#08회-21번), [23](./reference/sets/08.md#08회-23번), [34](./reference/sets/08.md#08회-34번) |
-| 09회 | [10](./reference/sets/09.md#09회-10번), [15](./reference/sets/09.md#09회-15번), [23](./reference/sets/09.md#09회-23번), [28](./reference/sets/09.md#09회-28번), [42](./reference/sets/09.md#09회-42번) |
-| 10회 | [1](./reference/sets/10.md#10회-01번), [11](./reference/sets/10.md#10회-11번), [16](./reference/sets/10.md#10회-16번), [20](./reference/sets/10.md#10회-20번), [21](./reference/sets/10.md#10회-21번) |
+| 01회 | [1](./reference/questions/01-01.md), [47](./reference/questions/01-47.md) |
+| 02회 | [5](./reference/questions/02-05.md), [7](./reference/questions/02-07.md), [9](./reference/questions/02-09.md), [10](./reference/questions/02-10.md), [26](./reference/questions/02-26.md), [29](./reference/questions/02-29.md), [31](./reference/questions/02-31.md) |
+| 03회 | [1](./reference/questions/03-01.md) |
+| 04회 | [8](./reference/questions/04-08.md), [19](./reference/questions/04-19.md) |
+| 05회 | [3](./reference/questions/05-03.md), [22](./reference/questions/05-22.md), [27](./reference/questions/05-27.md), [49](./reference/questions/05-49.md) |
+| 06회 | [19](./reference/questions/06-19.md), [22](./reference/questions/06-22.md) |
+| 07회 | [15](./reference/questions/07-15.md), [19](./reference/questions/07-19.md), [23](./reference/questions/07-23.md), [25](./reference/questions/07-25.md), [29](./reference/questions/07-29.md) |
+| 08회 | [13](./reference/questions/08-13.md), [18](./reference/questions/08-18.md), [21](./reference/questions/08-21.md), [23](./reference/questions/08-23.md), [34](./reference/questions/08-34.md) |
+| 09회 | [10](./reference/questions/09-10.md), [15](./reference/questions/09-15.md), [23](./reference/questions/09-23.md), [28](./reference/questions/09-28.md), [42](./reference/questions/09-42.md) |
+| 10회 | [1](./reference/questions/10-01.md), [11](./reference/questions/10-11.md), [16](./reference/questions/10-16.md), [20](./reference/questions/10-20.md), [21](./reference/questions/10-21.md) |
 
 ## 13　가스 제조·정제·액화분리와 반응기　·　37문항
 
@@ -202,16 +202,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [9](./reference/sets/01.md#01회-09번), [41](./reference/sets/01.md#01회-41번) |
-| 02회 | [38](./reference/sets/02.md#02회-38번), [48](./reference/sets/02.md#02회-48번), [59](./reference/sets/02.md#02회-59번) |
-| 03회 | [23](./reference/sets/03.md#03회-23번), [34](./reference/sets/03.md#03회-34번), [38](./reference/sets/03.md#03회-38번), [46](./reference/sets/03.md#03회-46번), [52](./reference/sets/03.md#03회-52번) |
-| 04회 | [43](./reference/sets/04.md#04회-43번), [46](./reference/sets/04.md#04회-46번) |
-| 05회 | [11](./reference/sets/05.md#05회-11번), [12](./reference/sets/05.md#05회-12번), [36](./reference/sets/05.md#05회-36번), [42](./reference/sets/05.md#05회-42번), [60](./reference/sets/05.md#05회-60번) |
-| 06회 | [38](./reference/sets/06.md#06회-38번), [43](./reference/sets/06.md#06회-43번), [45](./reference/sets/06.md#06회-45번), [59](./reference/sets/06.md#06회-59번) |
-| 07회 | [13](./reference/sets/07.md#07회-13번), [43](./reference/sets/07.md#07회-43번), [45](./reference/sets/07.md#07회-45번), [49](./reference/sets/07.md#07회-49번), [51](./reference/sets/07.md#07회-51번) |
-| 08회 | [17](./reference/sets/08.md#08회-17번), [55](./reference/sets/08.md#08회-55번), [60](./reference/sets/08.md#08회-60번) |
-| 09회 | [29](./reference/sets/09.md#09회-29번), [37](./reference/sets/09.md#09회-37번), [51](./reference/sets/09.md#09회-51번), [52](./reference/sets/09.md#09회-52번), [54](./reference/sets/09.md#09회-54번), [55](./reference/sets/09.md#09회-55번), [58](./reference/sets/09.md#09회-58번) |
-| 10회 | [37](./reference/sets/10.md#10회-37번) |
+| 01회 | [9](./reference/questions/01-09.md), [41](./reference/questions/01-41.md) |
+| 02회 | [38](./reference/questions/02-38.md), [48](./reference/questions/02-48.md), [59](./reference/questions/02-59.md) |
+| 03회 | [23](./reference/questions/03-23.md), [34](./reference/questions/03-34.md), [38](./reference/questions/03-38.md), [46](./reference/questions/03-46.md), [52](./reference/questions/03-52.md) |
+| 04회 | [43](./reference/questions/04-43.md), [46](./reference/questions/04-46.md) |
+| 05회 | [11](./reference/questions/05-11.md), [12](./reference/questions/05-12.md), [36](./reference/questions/05-36.md), [42](./reference/questions/05-42.md), [60](./reference/questions/05-60.md) |
+| 06회 | [38](./reference/questions/06-38.md), [43](./reference/questions/06-43.md), [45](./reference/questions/06-45.md), [59](./reference/questions/06-59.md) |
+| 07회 | [13](./reference/questions/07-13.md), [43](./reference/questions/07-43.md), [45](./reference/questions/07-45.md), [49](./reference/questions/07-49.md), [51](./reference/questions/07-51.md) |
+| 08회 | [17](./reference/questions/08-17.md), [55](./reference/questions/08-55.md), [60](./reference/questions/08-60.md) |
+| 09회 | [29](./reference/questions/09-29.md), [37](./reference/questions/09-37.md), [51](./reference/questions/09-51.md), [52](./reference/questions/09-52.md), [54](./reference/questions/09-54.md), [55](./reference/questions/09-55.md), [58](./reference/questions/09-58.md) |
+| 10회 | [37](./reference/questions/10-37.md) |
 
 ## 07　압력·온도·유량·액위 계측　·　32문항
 
@@ -219,16 +219,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [3](./reference/sets/01.md#01회-03번), [22](./reference/sets/01.md#01회-22번), [39](./reference/sets/01.md#01회-39번) |
-| 02회 | [40](./reference/sets/02.md#02회-40번), [45](./reference/sets/02.md#02회-45번), [58](./reference/sets/02.md#02회-58번) |
-| 03회 | [32](./reference/sets/03.md#03회-32번), [58](./reference/sets/03.md#03회-58번) |
-| 04회 | [13](./reference/sets/04.md#04회-13번), [36](./reference/sets/04.md#04회-36번), [39](./reference/sets/04.md#04회-39번), [41](./reference/sets/04.md#04회-41번) |
-| 05회 | [21](./reference/sets/05.md#05회-21번), [39](./reference/sets/05.md#05회-39번), [40](./reference/sets/05.md#05회-40번) |
-| 06회 | [10](./reference/sets/06.md#06회-10번), [40](./reference/sets/06.md#06회-40번), [41](./reference/sets/06.md#06회-41번) |
-| 07회 | [9](./reference/sets/07.md#07회-09번), [56](./reference/sets/07.md#07회-56번) |
-| 08회 | [10](./reference/sets/08.md#08회-10번), [36](./reference/sets/08.md#08회-36번), [45](./reference/sets/08.md#08회-45번) |
-| 09회 | [18](./reference/sets/09.md#09회-18번), [38](./reference/sets/09.md#09회-38번), [39](./reference/sets/09.md#09회-39번), [41](./reference/sets/09.md#09회-41번), [43](./reference/sets/09.md#09회-43번) |
-| 10회 | [39](./reference/sets/10.md#10회-39번), [40](./reference/sets/10.md#10회-40번), [42](./reference/sets/10.md#10회-42번), [43](./reference/sets/10.md#10회-43번) |
+| 01회 | [3](./reference/questions/01-03.md), [22](./reference/questions/01-22.md), [39](./reference/questions/01-39.md) |
+| 02회 | [40](./reference/questions/02-40.md), [45](./reference/questions/02-45.md), [58](./reference/questions/02-58.md) |
+| 03회 | [32](./reference/questions/03-32.md), [58](./reference/questions/03-58.md) |
+| 04회 | [13](./reference/questions/04-13.md), [36](./reference/questions/04-36.md), [39](./reference/questions/04-39.md), [41](./reference/questions/04-41.md) |
+| 05회 | [21](./reference/questions/05-21.md), [39](./reference/questions/05-39.md), [40](./reference/questions/05-40.md) |
+| 06회 | [10](./reference/questions/06-10.md), [40](./reference/questions/06-40.md), [41](./reference/questions/06-41.md) |
+| 07회 | [9](./reference/questions/07-09.md), [56](./reference/questions/07-56.md) |
+| 08회 | [10](./reference/questions/08-10.md), [36](./reference/questions/08-36.md), [45](./reference/questions/08-45.md) |
+| 09회 | [18](./reference/questions/09-18.md), [38](./reference/questions/09-38.md), [39](./reference/questions/09-39.md), [41](./reference/questions/09-41.md), [43](./reference/questions/09-43.md) |
+| 10회 | [39](./reference/questions/10-39.md), [40](./reference/questions/10-40.md), [42](./reference/questions/10-42.md), [43](./reference/questions/10-43.md) |
 
 ## 03　가스별 성질과 화학 반응　·　31문항
 
@@ -236,16 +236,16 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [37](./reference/sets/01.md#01회-37번), [45](./reference/sets/01.md#01회-45번) |
-| 02회 | [8](./reference/sets/02.md#02회-08번), [16](./reference/sets/02.md#02회-16번), [22](./reference/sets/02.md#02회-22번) |
-| 03회 | [8](./reference/sets/03.md#03회-08번), [15](./reference/sets/03.md#03회-15번) |
-| 04회 | [12](./reference/sets/04.md#04회-12번), [17](./reference/sets/04.md#04회-17번), [47](./reference/sets/04.md#04회-47번), [51](./reference/sets/04.md#04회-51번), [58](./reference/sets/04.md#04회-58번) |
-| 05회 | [16](./reference/sets/05.md#05회-16번), [46](./reference/sets/05.md#05회-46번), [50](./reference/sets/05.md#05회-50번), [55](./reference/sets/05.md#05회-55번) |
-| 06회 | [49](./reference/sets/06.md#06회-49번), [50](./reference/sets/06.md#06회-50번), [55](./reference/sets/06.md#06회-55번) |
-| 07회 | [5](./reference/sets/07.md#07회-05번), [24](./reference/sets/07.md#07회-24번), [47](./reference/sets/07.md#07회-47번), [52](./reference/sets/07.md#07회-52번), [53](./reference/sets/07.md#07회-53번), [54](./reference/sets/07.md#07회-54번) |
-| 08회 | [52](./reference/sets/08.md#08회-52번) |
-| 09회 | [26](./reference/sets/09.md#09회-26번) |
-| 10회 | [18](./reference/sets/10.md#10회-18번), [47](./reference/sets/10.md#10회-47번), [48](./reference/sets/10.md#10회-48번), [53](./reference/sets/10.md#10회-53번) |
+| 01회 | [37](./reference/questions/01-37.md), [45](./reference/questions/01-45.md) |
+| 02회 | [8](./reference/questions/02-08.md), [16](./reference/questions/02-16.md), [22](./reference/questions/02-22.md) |
+| 03회 | [8](./reference/questions/03-08.md), [15](./reference/questions/03-15.md) |
+| 04회 | [12](./reference/questions/04-12.md), [17](./reference/questions/04-17.md), [47](./reference/questions/04-47.md), [51](./reference/questions/04-51.md), [58](./reference/questions/04-58.md) |
+| 05회 | [16](./reference/questions/05-16.md), [46](./reference/questions/05-46.md), [50](./reference/questions/05-50.md), [55](./reference/questions/05-55.md) |
+| 06회 | [49](./reference/questions/06-49.md), [50](./reference/questions/06-50.md), [55](./reference/questions/06-55.md) |
+| 07회 | [5](./reference/questions/07-05.md), [24](./reference/questions/07-24.md), [47](./reference/questions/07-47.md), [52](./reference/questions/07-52.md), [53](./reference/questions/07-53.md), [54](./reference/questions/07-54.md) |
+| 08회 | [52](./reference/questions/08-52.md) |
+| 09회 | [26](./reference/questions/09-26.md) |
+| 10회 | [18](./reference/questions/10-18.md), [47](./reference/questions/10-47.md), [48](./reference/questions/10-48.md), [53](./reference/questions/10-53.md) |
 
 ## 14　가스 검지·분석·교정과 부취　·　25문항
 
@@ -253,13 +253,13 @@
 
 | 자료 | 원문의 문항 번호 |
 | --- | --- |
-| 01회 | [21](./reference/sets/01.md#01회-21번), [40](./reference/sets/01.md#01회-40번) |
+| 01회 | [21](./reference/questions/01-21.md), [40](./reference/questions/01-40.md) |
 | 02회 | 해당 없음 |
-| 03회 | [13](./reference/sets/03.md#03회-13번), [14](./reference/sets/03.md#03회-14번), [29](./reference/sets/03.md#03회-29번), [40](./reference/sets/03.md#03회-40번), [50](./reference/sets/03.md#03회-50번) |
-| 04회 | [22](./reference/sets/04.md#04회-22번), [44](./reference/sets/04.md#04회-44번) |
-| 05회 | [38](./reference/sets/05.md#05회-38번), [52](./reference/sets/05.md#05회-52번) |
-| 06회 | [4](./reference/sets/06.md#06회-04번), [28](./reference/sets/06.md#06회-28번), [37](./reference/sets/06.md#06회-37번), [46](./reference/sets/06.md#06회-46번) |
-| 07회 | [40](./reference/sets/07.md#07회-40번), [42](./reference/sets/07.md#07회-42번) |
-| 08회 | [9](./reference/sets/08.md#08회-09번), [59](./reference/sets/08.md#08회-59번) |
-| 09회 | [24](./reference/sets/09.md#09회-24번), [47](./reference/sets/09.md#09회-47번), [56](./reference/sets/09.md#09회-56번) |
-| 10회 | [7](./reference/sets/10.md#10회-07번), [8](./reference/sets/10.md#10회-08번), [15](./reference/sets/10.md#10회-15번) |
+| 03회 | [13](./reference/questions/03-13.md), [14](./reference/questions/03-14.md), [29](./reference/questions/03-29.md), [40](./reference/questions/03-40.md), [50](./reference/questions/03-50.md) |
+| 04회 | [22](./reference/questions/04-22.md), [44](./reference/questions/04-44.md) |
+| 05회 | [38](./reference/questions/05-38.md), [52](./reference/questions/05-52.md) |
+| 06회 | [4](./reference/questions/06-04.md), [28](./reference/questions/06-28.md), [37](./reference/questions/06-37.md), [46](./reference/questions/06-46.md) |
+| 07회 | [40](./reference/questions/07-40.md), [42](./reference/questions/07-42.md) |
+| 08회 | [9](./reference/questions/08-09.md), [59](./reference/questions/08-59.md) |
+| 09회 | [24](./reference/questions/09-24.md), [47](./reference/questions/09-47.md), [56](./reference/questions/09-56.md) |
+| 10회 | [7](./reference/questions/10-07.md), [8](./reference/questions/10-08.md), [15](./reference/questions/10-15.md) |
