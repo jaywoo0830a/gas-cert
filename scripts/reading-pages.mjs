@@ -1,3 +1,6 @@
+import { posix } from "node:path";
+import { exams, patterns, reference, written, href, moveLinks } from "./layout.mjs";
+
 // 시험지와 해설에 있는 같은 번호를 짝지어 복습용 페이지를 만든다.
 function mockItems(text, file) {
   const parts = text.split(/(?=^\*\*\d{2}번\*\*\s|^## |^---$)/m);
@@ -12,9 +15,8 @@ function mockItems(text, file) {
 }
 
 // 정답표와 해설, 문항별 출제기준 대조표가 함께 바뀌었는지 확인한다.
-function checkWritten(manuscripts, file, round, questions, answers) {
-  const key = manuscripts.get("solutions/" + file);
-  const guide = manuscripts.get("written.md");
+function checkWritten(manuscripts, file, key, round, questions, answers) {
+  const guide = manuscripts.get(written + "/00 출제기준 대조표.md");
   if (!guide) throw Error("필기 출제기준 대조표 누락");
   const marks = [...key.matchAll(/^\| 정답 \|(.+)$/gm)]
     .flatMap((row) => row[1].match(/[①②③④]/g) ?? []);
@@ -31,7 +33,7 @@ function checkWritten(manuscripts, file, round, questions, answers) {
     ) {
       throw Error(file + " " + number + "번 보기와 채점표·해설 확인");
     }
-    const href = "./written/" + round + "-" + number + ".md";
+    const href = "./문항별/" + round + "-" + number + ".md";
     const matches = rows.filter((line) => line.includes("[" + number + "](" + href + ")"));
     const [, page, code, item] = (matches[0] ?? "").split("|").map((cell) => cell.trim());
     if (
@@ -55,35 +57,38 @@ export function readingPages(manuscripts) {
   }
 
   for (const [file, text] of manuscripts) {
-    const exam = /^(mock|written)(\d{2})\.md$/.exec(file);
+    const dir = posix.dirname(file);
+    const exam = exams.includes(dir) && /^(\d{2})회\.md$/.exec(posix.basename(file));
     if (exam) {
-      const [, series, round] = exam;
-      const written = series === "written";
-      const key = "solutions/" + file;
+      const round = exam[1];
+      const isWritten = dir === written;
+      const key = dir + "/해설/" + posix.basename(file);
       const questions = mockItems(text, file);
       const answers = mockItems(manuscripts.get(key), key);
-      if (written) checkWritten(manuscripts, file, round, questions, answers);
+      if (isWritten) checkWritten(manuscripts, file, manuscripts.get(key), round, questions, answers);
       const conditions = text.match(/^> .+$/m)?.[0];
       const figures = text.match(/^\[.+\]: logos:.+$/gm) ?? [];
+      const item = n => dir + "/문항별/" + round + "-" + n + ".md";
       for (const [i, { number, body }] of questions.entries()) {
+        const dest = item(number);
         const refs = figures.filter((line) => body.includes(line.split(":")[0]));
         const neighbor = (index, label) => {
           if (!questions[index]) return;
           const n = questions[index].number;
-          return "[" + label + " " + n + "번](./" + round + "-" + n + ".md)";
+          return "[" + label + " " + n + "번](" + href(dest, item(n)) + ")";
         };
         const nav = [
           neighbor(i - 1, "이전"),
-          "[시험지](../" + file + ")",
-          (written ? "[채점표와 해설](../" : "[단원별 문항표와 해설](../") + key + ")",
+          "[시험지](" + href(dest, file) + ")",
+          (isWritten ? "[채점표와 해설](" : "[단원별 문항표와 해설](") + href(dest, key) + ")",
           neighbor(i + 1, "다음"),
         ];
-        put(series + "/" + round + "-" + number + ".md", [
-          (written ? "# 필기 실전 " : "# 모의고사 ") + Number(round) + "회　" + number + "번",
-          body,
+        put(dest, [
+          (isWritten ? "# 필기 실전 " : "# 모의고사 ") + Number(round) + "회　" + number + "번",
+          moveLinks(body, file, dest),
           conditions,
           "<details>\n<summary>풀이 보기</summary>",
-          answers[i].body,
+          moveLinks(answers[i].body, key, dest),
           "</details>",
           nav.filter(Boolean).join("　·　"),
           ...refs,
@@ -92,24 +97,25 @@ export function readingPages(manuscripts) {
       continue;
     }
 
-    const chapter = /^(\d{2})\.md$/.exec(file)?.[1];
+    const chapter = dir === patterns && /^(\d{2}) .+\.md$/.exec(posix.basename(file))?.[1];
     if (chapter) {
       for (const section of text.split(/(?=^#{2,3} )/m)) {
         const header = /^### 예제 (\d+) (.+)\n/.exec(section);
         if (!header) continue;
         const [, n, title] = header;
         const id = chapter + "-" + n.padStart(2, "0");
-        const body = section.slice(header[0].length).trim();
-        put("reference/examples/" + id + ".md", [
+        const dest = reference + "/예제별/" + id + ".md";
+        put(dest, [
           "# " + chapter + "장 예제 " + n + "　" + title,
-          body.replaceAll("](./reference/questions/", "](../questions/"),
-          "[" + chapter + "장 전체 보기](../../" + chapter + ".md)　·　[교재 차례](../../00.md)",
+          moveLinks(section.slice(header[0].length).trim(), file, dest),
+          "[" + chapter + "장 전체 보기](" + href(dest, file) + ")　·　[패턴 차례](../../00%20차례.md)",
         ]);
       }
       continue;
     }
 
-    const round = /^reference\/sets\/(\d{2})\.md$/.exec(file)?.[1];
+    if (dir !== reference + "/회차별") continue;
+    const round = /^(\d{2})회\.md$/.exec(posix.basename(file))?.[1];
     if (!round) continue;
     const problems = text.split(/^### /m).slice(1);
     if (problems.length !== 60) throw Error("60문항을 확인하세요: " + file);
@@ -122,12 +128,12 @@ export function readingPages(manuscripts) {
       const images = lines.filter((line) => line.startsWith("!["));
       if (!images.length) throw Error("원문 그림 누락: " + id);
       for (const [j, line] of images.entries()) {
-        if (!line.endsWith("(../items/" + id + "-" + (j + 1) + ".png)")) {
+        if (!line.endsWith("(../그림/" + id + "-" + (j + 1) + ".png)")) {
           throw Error("원문 그림 순서 확인: " + id);
         }
       }
       const page = images[0].match(/원본 ([\d·]+쪽)/)?.[1];
-      const example = lines.find((line) => line.includes("](../examples/"));
+      const example = lines.find((line) => line.includes("](../예제별/"));
       const neighbor = (index, label) => {
         if (!problems[index]) return;
         const num = String(index + 1).padStart(2, "0");
@@ -135,11 +141,11 @@ export function readingPages(manuscripts) {
       };
       const nav = [
         neighbor(i - 1, "이전"),
-        "[" + round + "회 전체](../sets/" + round + ".md)",
+        "[" + round + "회 전체](../회차별/" + round + "회.md)",
         neighbor(i + 1, "다음"),
-        "[문제집 차례](../00.md)",
+        "[문제집 차례](../00%20차례.md)",
       ];
-      put("reference/questions/" + id + ".md", [
+      put(reference + "/문항별/" + id + ".md", [
         "# " + title + (page ? "　·　" + page : ""),
         ...images,
         example,

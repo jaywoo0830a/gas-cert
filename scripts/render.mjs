@@ -1,139 +1,151 @@
-import { posix } from "node:path";
+import { join, posix } from "node:path";
 import katex from "katex";
 import "katex/contrib/mhchem";
-import { kit } from "@jaywoo0830a/logos";
 import { fileURLToPath } from "node:url";
+import { books, exams, reference, href, moveLinks, resolveLink } from "./layout.mjs";
 import { readingPages } from "./reading-pages.mjs";
 import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-const chapters = new URL("chapters/", root);
-const out = new URL("dist/", root);
-const inlineDir = new URL("inline/", out);
-const manuscript = /^(?:(?:mock|written)?\d{2}|review\d+|written|core|memory)\.md$/;
-const main = (await readdir(chapters)).filter((name) => manuscript.test(name)).sort();
-const solutions = (await readdir(new URL("solutions/", chapters)))
-  .filter((name) => manuscript.test(name))
-  .sort();
-const files = [...main, ...solutions.map((name) => "solutions/" + name)];
-for (const name of main.filter((name) => /^(?:mock|written)?\d{2}\.md$/.test(name) && name !== "00.md")) {
-  if (!solutions.includes(name)) throw Error("해답 누락: " + name);
-}
-if (!main.length) throw Error("chapters/에 원고가 없습니다.");
+const chapters = fileURLToPath(new URL("chapters/", root));
+const out = fileURLToPath(new URL("dist/", root));
 const inlineOnly = process.argv.includes("--inline");
 const embed = inlineOnly || process.argv.includes("--all");
-// 개인 자료는 chapters/reference가 있는 로컬 프로젝트에서만 포함한다.
-// 원문 폴더가 없는 체크아웃도 본문·도해·주관식 해설까지 독립적으로 렌더링한다.
-const referenceDir = new URL("reference/", chapters);
+const files = new Set();
 const extras = new Set();
-if ((await readdir(chapters)).includes("reference")) {
-  for (const entry of await readdir(referenceDir, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    const path = posix.relative(fileURLToPath(referenceDir), posix.join(entry.parentPath, entry.name));
-    if (/^(?:(?:(?:sets|answers)\/)?\d{2}\.md|items\/\d{2}-\d{2}-\d+\.png)$/.test(path)) {
-      extras.add("reference/" + path);
+
+// macOS에서 분해형으로 읽힌 한글 이름도 Docker와 같은 형식으로 비교한다.
+for (const book of books) {
+  const entries = await readdir(join(chapters, book), { recursive: true, withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile() || entry.name.startsWith(".")) continue;
+    const file = posix.relative(chapters, posix.join(entry.parentPath, entry.name)).normalize("NFC");
+    const dir = posix.dirname(file);
+    const name = posix.basename(file);
+    if (file.startsWith(reference + "/")) {
+      // 개인용 원문은 저장소에 포함되지 않는다. 문항별·예제별 파일은 매번 재생성한다.
+      const part = file.slice(reference.length + 1);
+      if (/^(?:\d{2} [^/]+\.md|(?:회차별|정답)\/\d{2}회\.md|그림\/\d{2}-\d{2}-\d+\.png)$/.test(part)) {
+        extras.add(file);
+      }
+    } else if (name.endsWith(".md") &&
+      (dir === book || dir === book + "/정답과 해설" ||
+        exams.some(exam => dir === exam || dir === exam + "/해설"))) {
+      files.add(file);
     }
   }
+  if (!files.has(book + "/00 차례.md")) throw Error(book + " 차례 누락");
 }
-const includePapers = extras.has("reference/00.md");
-const cache = new Map();
-const ref = /^(\[[^\]\n]+\]:[ \t]*)logos:([a-z0-9-]+)[ \t]*$/gm;
 
-// 본문과 회차별 원고에서 개별 페이지를 다시 만든 뒤 실제 파일 경로로 검사한다.
+for (const file of files) {
+  const dir = posix.dirname(file);
+  const name = posix.basename(file);
+  if (books.includes(dir) && /^\d{2} /.test(name) && name !== "00 차례.md") {
+    if (!files.has(dir + "/정답과 해설/" + name)) throw Error("해답 누락: " + file);
+  }
+  if (exams.includes(dir) && /^\d{2}회\.md$/.test(name)) {
+    if (!files.has(dir + "/해설/" + name)) throw Error("모의고사 해설 누락: " + file);
+  }
+}
+const count = files.size;
+const includePapers = extras.has(reference + "/00 차례.md");
 const manuscripts = new Map();
-for (const file of [...files, ...extras]) {
+for (const file of [...files, ...extras].sort()) {
   if (!file.endsWith(".md")) continue;
-  let md = (await readFile(new URL(file, chapters), "utf8")).replace(/<!--ref (.*?)-->/g, (_, content) =>
+  let md = (await readFile(join(chapters, file), "utf8")).replace(/<!--ref (.*?)-->/g, (_, content) =>
     includePapers ? content : "",
   );
   if (!includePapers) {
-    md = md.replace(/\[([^\]\n]+)\]\(\.\.?\/reference\/questions\/\d{2}-\d{2}\.md\)/g, "$1");
+    md = md.replace(/\[([^\]\n]+)\]\((\.\.?\/[^)\n]+)\)/g, (match, label, link) =>
+      resolveLink(file, link).startsWith(reference + "/문항별/") ? label : match,
+    );
   }
   manuscripts.set(file, md);
 }
+
 const pages = readingPages(manuscripts);
 for (const [name, content] of pages) {
-  // 모의고사 개별 페이지도 수식을 검사하고 본문과 같은 방식으로 그림을 치환한다.
-  if (name.startsWith("mock/") || name.startsWith("written/")) files.push(name);
-  else extras.add(name);
+  if (name.startsWith(reference + "/")) extras.add(name);
+  else files.add(name);
   manuscripts.set(name, content);
 }
 for (const [file, md] of manuscripts) {
-  for (const [, target] of md.matchAll(/\]\((\.[^)]+)\)/g)) {
-    const resolved = posix.join(posix.dirname(file), target);
-    if (!files.includes(resolved) && !extras.has(resolved)) {
+  for (const [, target] of md.matchAll(/\]\((\.\.?\/[^)\n]+)\)/g)) {
+    const resolved = resolveLink(file, target);
+    if (!files.has(resolved) && !extras.has(resolved)) {
       throw Error(file + "에서 연결할 수 없는 파일: " + target);
     }
   }
-}
-
-async function figure(id) {
-  const { default: draw } = await import(new URL("figures/" + id + ".mjs", root));
-  const ir = (await draw()).compile();
-  let svg;
-  if (inlineOnly) svg = ir.toSVG();
-  else {
-    const saved = await kit.saveFigure(ir, {
-      dir: fileURLToPath(new URL("figures/", out)),
-      name: id,
-      png: false,
-      log: false,
-    });
-    svg = await readFile(saved.svg, "utf8");
-  }
-  if (ir.cullReport.length) throw Error(id + " 장면 밖의 도형: " + ir.cullReport.join(", "));
-  return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
-}
-
-for (const dir of ["solutions/", "mock/", "written/"]) {
-  if (!inlineOnly) await mkdir(new URL(dir, out), { recursive: true });
-  if (embed) await mkdir(new URL(dir, inlineDir), { recursive: true });
-}
-for (const file of files) {
-  const source = manuscripts.get(file);
-  // 교재의 인라인 수식과 독립 수식을 검사하되 Markdown에는 원문을 유지한다.
-  for (const [, delimiter, expression] of source.matchAll(/(\$\$?)([^$]+?)\1/g)) {
+  for (const [, delimiter, expression] of md.matchAll(/(\$\$?)([^$]+?)\1/g)) {
     try {
       katex.renderToString(expression, { displayMode: delimiter === "$$", throwOnError: true });
     } catch (error) {
       throw new Error(file + " 수식 오류: " + error.message, { cause: error });
     }
   }
-  for (const [, , id] of source.matchAll(ref)) {
-    if (!cache.has(id)) cache.set(id, await figure(id));
+}
+
+const cache = new Map();
+const saved = new Set();
+const ref = /^(\[[^\]\n]+\]:[ \t]*)logos:([a-z0-9-]+)[ \t]*$/gm;
+const volume = file => file.split("/")[0];
+const picture = (file, id) => volume(file) + "/그림/" + id + ".svg";
+async function figure(file, id) {
+  if (!cache.has(id)) {
+    const { default: draw } = await import(new URL("figures/" + id + ".mjs", root));
+    const ir = (await draw()).compile();
+    const svg = ir.toSVG();
+    if (ir.cullReport.length) throw Error(id + " 장면 밖의 도형: " + ir.cullReport.join(", "));
+    cache.set(id, svg);
   }
+  // 두 교재가 함께 쓰는 그림도 각 폴더 안에서 열리도록 저장한다.
+  const path = picture(file, id);
+  if (!inlineOnly && !saved.has(path)) {
+    await write(path, cache.get(id));
+    saved.add(path);
+  }
+}
+
+// 인라인판도 각 교재 안에 둔다. --all에서는 용량이 큰 원문 자료만 일반판과 공유한다.
+function inlinePath(file) {
+  if (!inlineOnly && extras.has(file)) return file;
+  return posix.join(volume(file), "인라인판", file.slice(volume(file).length + 1));
+}
+async function write(file, text) {
+  await mkdir(join(out, posix.dirname(file)), { recursive: true });
+  await writeFile(join(out, file), text);
+}
+for (const file of [...files].sort()) {
+  const source = manuscripts.get(file);
+  for (const [, , id] of source.matchAll(ref)) await figure(file, id);
   const render = async (inline) => {
-    const result = source.replace(
-      ref,
-      (_, prefix, id) =>
-        prefix + (inline ? cache.get(id) : posix.relative(posix.dirname(file), "figures/" + id + ".svg")),
-    );
+    const dest = inline ? inlinePath(file) : file;
+    const md = inline ? moveLinks(source, file, dest, inlinePath) : source;
+    const result = md.replace(ref, (_, prefix, id) => {
+      if (!inline) return prefix + href(file, picture(file, id));
+      return prefix + "data:image/svg+xml;base64," + Buffer.from(cache.get(id)).toString("base64");
+    });
     if (result.includes("logos:")) throw Error(file + "의 그림 참조를 확인하세요.");
-    const text =
-      inline && !inlineOnly
-        ? result.replace(
-            /\]\((\.\.?\/)reference\//g,
-            (_, path) => "](" + posix.join("..", path, "reference/"),
-          )
-        : result;
-    await writeFile(new URL(file, inline ? inlineDir : out), text);
+    await write(dest, result);
   };
   if (!inlineOnly) await render(false);
   if (embed) await render(true);
 }
-// --all은 일반판과 인라인판이 원문 그림을 공유한다. --inline만 실행하면 인라인판 안에 둔다.
-const paths = [...files, ...Array.from(cache.keys(), (id) => "figures/" + id + ".svg")];
-for (const file of Array.from(extras).sort()) {
-  const to = new URL(file, inlineOnly ? inlineDir : out);
-  await mkdir(new URL(".", to), { recursive: true });
-  if (manuscripts.has(file)) await writeFile(to, manuscripts.get(file));
-  else await copyFile(new URL(file, chapters), to);
-  paths.push(file);
+for (const file of extras) {
+  const dest = inlineOnly ? inlinePath(file) : file;
+  if (manuscripts.has(file)) {
+    const md = manuscripts.get(file);
+    await write(dest, inlineOnly ? moveLinks(md, file, dest, inlinePath) : md);
+  } else {
+    await mkdir(join(out, posix.dirname(dest)), { recursive: true });
+    await copyFile(join(chapters, file), join(out, dest));
+  }
 }
-// 이번 실행에서 만든 교재 파일만 내보낸다. 이전 실행의 산출물은 포함하지 않는다.
 if (!inlineOnly) {
-  await writeFile(new URL(".zip-files", out), paths.join("\n") + "\n");
+  const paths = [...files, ...saved, ...extras].sort();
+  await writeFile(join(out, ".zip-files"), paths.join("\n") + "\n");
 }
 console.log(
-  `원고 ${main.length + solutions.length}개 · 개별 페이지 ${pages.size}개 · 그림 ${cache.size}개 · ${inlineOnly ? "dist/inline/" : embed ? "dist/ 및 dist/inline/" : "dist/"}`,
+  "교재 " + books.length + "권 · 원고 " + count + "개 · 개별 페이지 " + pages.size +
+  "개 · 그림 " + cache.size + "개 · " + (inlineOnly ? "인라인판" : embed ? "일반판 및 인라인판" : "일반판"),
 );
