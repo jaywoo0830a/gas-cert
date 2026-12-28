@@ -10,7 +10,7 @@ const root = new URL("../", import.meta.url);
 const chapters = new URL("chapters/", root);
 const out = new URL("dist/", root);
 const inlineDir = new URL("inline/", out);
-const manuscript = /^(?:(?:mock|written)?\d{2}|review\d+|written)\.md$/;
+const manuscript = /^(?:(?:mock|written)?\d{2}|review\d+|written|core|memory)\.md$/;
 const main = (await readdir(chapters)).filter((name) => manuscript.test(name)).sort();
 const solutions = (await readdir(new URL("solutions/", chapters)))
   .filter((name) => manuscript.test(name))
