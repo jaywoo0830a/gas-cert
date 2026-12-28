@@ -1,2 +1,5 @@
 node_modules/
 dist/
+
+# 개인 학습용 CBT 원문과 회차별 자료
+/chapters/reference/
